@@ -72,6 +72,8 @@ playshelf/
 
 Исходники: [DaxRay/GameListForntend](https://github.com/DaxRay/GameListForntend).
 
+Отправка в GitHub пока не завершена: подключение отклонило запись с 403. Исходники и локальный коммит сохранены в рабочей копии `GameListForntend`. После восстановления доступа выполнить `git push -u origin main` из этой рабочей копии.
+
 Адрес публикации лендинга: [PlayShelf](https://playshelf-alexey-stage-two.noemimiller837811.chatgpt.site). Публикация запускается после проверок; до ответа хостинга этот адрес не считается подтверждением готовности. Frontend MVP и backend API ещё не развернуты.
 
 Проверки этапа 2 и условия их воспроизведения: [отчёт](docs/09-stage-2-verification.md).
