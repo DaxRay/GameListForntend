@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+<defs><linearGradient id="sky" x2=".7" y2="1"><stop stop-color="#132745"/><stop offset=".55" stop-color="#344264"/><stop offset="1" stop-color="#ac726e"/></linearGradient><linearGradient id="planet" x2=".9" y2="1"><stop stop-color="#ffe2b3"/><stop offset=".55" stop-color="#e99483"/><stop offset="1" stop-color="#9e526b"/></linearGradient><radialGradient id="glow"><stop stop-color="#edb4a8" stop-opacity=".45"/><stop offset="1" stop-color="#edb4a8" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#sky)" d="M0 0h720v960H0z"/><circle cx="420" cy="390" r="380" fill="url(#glow)"/>
+<g fill="#f6e9cf"><circle cx="88" cy="105" r="2"/><circle cx="210" cy="210" r="2"/><circle cx="540" cy="110" r="2.5"/><circle cx="615" cy="254" r="1.5"/><circle cx="650" cy="585" r="2"/><circle cx="97" cy="450" r="1.5"/><circle cx="300" cy="72" r="1.5"/><circle cx="400" cy="180" r="1"/><circle cx="580" cy="690" r="2"/></g>
+<circle cx="390" cy="383" r="182" fill="url(#planet)"/>
+<path d="M235 292c110 12 237 26 317 93M213 360c97 45 230 63 321 121M223 427c106 18 178 73 259 92" fill="none" stroke="#ffd7a3" stroke-width="13" opacity=".15"/>
+<ellipse cx="390" cy="383" rx="309" ry="80" transform="rotate(-27 390 383)" fill="none" stroke="#e4bdad" stroke-width="12" opacity=".5"/>
+<path d="M119 507C210 528 474 401 649 270" fill="none" stroke="#ffe2b9" stroke-width="5"/>
+<path d="M0 740l120-55 118 39 89-69 137 74 103-43 153 68v206H0z" fill="#283147"/><path d="M0 810l175-48 142 65 110-36 293 89v80H0z" fill="#172236"/>
+<path d="M220 746l54-26 25 20-48 13z" fill="#f4ded0"/><path d="M246 737l20-65 8 48z" fill="#c7e4e1"/><path d="M250 753l25 5-6 15z" fill="#ffac92"/>
+<path d="M0 911l240-30 171 41 309-10v48H0z" fill="#101b2c"/>
+</svg>
