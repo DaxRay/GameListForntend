@@ -1,4 +1,12 @@
-import type { ApiError, CatalogQuery, DemoUser, EntryInput, Game, LibraryEntry, Page } from '../domain/types';
+import type {
+  ApiError,
+  CatalogQuery,
+  DemoUser,
+  EntryInput,
+  Game,
+  LibraryEntry,
+  Page,
+} from '../domain/types';
 
 export interface GameApi {
   list(query: CatalogQuery, signal?: AbortSignal): Promise<Page<Game>>;
@@ -20,9 +28,14 @@ export interface Api {
   };
 }
 export class ApiException extends Error {
-  constructor(public detail: ApiError) { super(detail.message); }
+  constructor(public detail: ApiError) {
+    super(detail.message);
+  }
 }
 export function toApiError(error: unknown): ApiError {
   if (error instanceof ApiException) return error.detail;
-  return { code: 'UNEXPECTED_ERROR', message: 'Не удалось выполнить действие. Попробуйте ещё раз.' };
+  return {
+    code: 'UNEXPECTED_ERROR',
+    message: 'Не удалось выполнить действие. Попробуйте ещё раз.',
+  };
 }

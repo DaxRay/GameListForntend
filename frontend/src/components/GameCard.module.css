@@ -1,14 +1,76 @@
-.card { min-width: 0; }
-.imageLink { position: relative; display: block; overflow: hidden; border-radius: 12px; background: #263a31; border: 1px solid #ffffff0d; aspect-ratio: 1.12; }
-.imageLink img { height: 100%; width: 100%; object-fit: cover; object-position: center 39%; transition: transform .3s; }
-.card:hover img { transform: scale(1.035); }
-.duration, .saved { position: absolute; font-size: .8125rem; font-weight: 600; border-radius: 6px; padding: .35rem .6rem; background: #101a16e8; color: #f1f4e9; }
-.duration { bottom: .75rem; left: .75rem; }
-.saved { top: .75rem; right: .75rem; background: var(--accent); color: #162019; }
-.info { padding: 1rem .1rem .2rem; }
-.genre { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--muted); margin: 0 0 .4rem; }
-.info h3 { margin: 0 0 .45rem; font-size: 1.2rem; letter-spacing: -.03em; }
-.info h3 a { text-decoration: none; }
-.info h3 a:hover { color: var(--accent); }
-.platforms { color: var(--muted); font-size: .8125rem; margin: 0; }
-@media (prefers-reduced-motion: reduce) { .imageLink img { transition: none; } .card:hover img { transform: none; } }
+.card {
+  min-width: 0;
+}
+.imageLink {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #263a31;
+  border: 1px solid #ffffff0d;
+  aspect-ratio: 1.12;
+}
+.imageLink img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 39%;
+  transition: transform 0.3s;
+}
+.card:hover img {
+  transform: scale(1.035);
+}
+.duration,
+.saved {
+  position: absolute;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  background: #101a16e8;
+  color: #f1f4e9;
+}
+.duration {
+  bottom: 0.75rem;
+  left: 0.75rem;
+}
+.saved {
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--accent);
+  color: #162019;
+}
+.info {
+  padding: 1rem 0.1rem 0.2rem;
+}
+.genre {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
+.info h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+}
+.info h3 a {
+  text-decoration: none;
+}
+.info h3 a:hover {
+  color: var(--accent);
+}
+.platforms {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .imageLink img {
+    transition: none;
+  }
+  .card:hover img {
+    transform: none;
+  }
+}

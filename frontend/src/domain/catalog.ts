@@ -36,26 +36,37 @@ export function serializeCatalogQuery(query: CatalogQuery): URLSearchParams {
 }
 
 export function filterGames(games: readonly Game[], query: CatalogQuery): Page<Game> {
-  const filtered = games.filter(game =>
-    game.title.toLocaleLowerCase().includes(query.q.toLocaleLowerCase()) &&
-    (!query.platform || game.platforms.includes(query.platform)) &&
-    (!query.genre || game.genre === query.genre) &&
-    (query.maxMinutes === null || (game.estimatedMinutes !== null && game.estimatedMinutes <= query.maxMinutes)),
+  const filtered = games.filter(
+    (game) =>
+      game.title.toLocaleLowerCase().includes(query.q.toLocaleLowerCase()) &&
+      (!query.platform || game.platforms.includes(query.platform)) &&
+      (!query.genre || game.genre === query.genre) &&
+      (query.maxMinutes === null ||
+        (game.estimatedMinutes !== null && game.estimatedMinutes <= query.maxMinutes)),
   );
   filtered.sort((a, b) => {
-    if (query.sort === 'title-asc') return a.title.localeCompare(b.title, 'en') || a.id.localeCompare(b.id);
-    if (a.estimatedMinutes === null) return b.estimatedMinutes === null ? a.id.localeCompare(b.id) : 1;
+    if (query.sort === 'title-asc')
+      return a.title.localeCompare(b.title, 'en') || a.id.localeCompare(b.id);
+    if (a.estimatedMinutes === null)
+      return b.estimatedMinutes === null ? a.id.localeCompare(b.id) : 1;
     if (b.estimatedMinutes === null) return -1;
     const delta = a.estimatedMinutes - b.estimatedMinutes;
     return (query.sort === 'duration-asc' ? delta : -delta) || a.id.localeCompare(b.id);
   });
   const start = (query.page - 1) * query.pageSize;
-  return { items: filtered.slice(start, start + query.pageSize), total: filtered.length, page: query.page, pageSize: query.pageSize };
+  return {
+    items: filtered.slice(start, start + query.pageSize),
+    total: filtered.length,
+    page: query.page,
+    pageSize: query.pageSize,
+  };
 }
 
 export function formatDuration(minutes: number | null): string {
   if (minutes === null) return 'Время неизвестно';
-  return minutes < 60 ? `${minutes} мин` : `${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(minutes / 60)} ч`;
+  return minutes < 60
+    ? `${minutes} мин`
+    : `${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(minutes / 60)} ч`;
 }
 
 export function gameCount(count: number): string {

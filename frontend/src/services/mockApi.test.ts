@@ -19,24 +19,41 @@ describe('browser storage adapter', () => {
   it('rejects duplicate games and unsupported platforms', async () => {
     const api = createMockApi({ storage: localStorage, delayMs: 0 });
     await api.auth.login('Алексей');
-    await expect(api.library.create(games[0].id, { ...input, platform: 'xbox' })).rejects.toMatchObject({ detail: { code: 'VALIDATION_ERROR' } });
+    await expect(
+      api.library.create(games[0].id, { ...input, platform: 'xbox' }),
+    ).rejects.toMatchObject({ detail: { code: 'VALIDATION_ERROR' } });
     await api.library.create(games[0].id, input);
-    await expect(api.library.create(games[0].id, input)).rejects.toMatchObject({ detail: { code: 'CONFLICT' } });
+    await expect(api.library.create(games[0].id, input)).rejects.toMatchObject({
+      detail: { code: 'CONFLICT' },
+    });
     expect(await api.library.list()).toHaveLength(1);
   });
   it('does not overwrite malformed saved data', async () => {
     const api = createMockApi({ storage: localStorage, delayMs: 0 });
     await api.auth.login('Алексей');
     localStorage.setItem(LIBRARY_KEY, '{broken');
-    await expect(api.library.create(games[0].id, input)).rejects.toMatchObject({ detail: { code: 'CORRUPTED_STORAGE' } });
+    await expect(api.library.create(games[0].id, input)).rejects.toMatchObject({
+      detail: { code: 'CORRUPTED_STORAGE' },
+    });
     expect(localStorage.getItem(LIBRARY_KEY)).toBe('{broken');
   });
   it('reports write failures and leaves previous data unchanged', async () => {
     const normal = createMockApi({ storage: localStorage, delayMs: 0 });
     await normal.auth.login('Алексей');
     const entry = await normal.library.create(games[0].id, input);
-    const api = createMockApi({ delayMs: 0, storage: { getItem: key => localStorage.getItem(key), removeItem: key => localStorage.removeItem(key), setItem: () => { throw new DOMException('Quota', 'QuotaExceededError'); } } });
-    await expect(api.library.update(entry.id, { ...input, rating: 10 })).rejects.toMatchObject({ detail: { code: 'STORAGE_UNAVAILABLE' } });
+    const api = createMockApi({
+      delayMs: 0,
+      storage: {
+        getItem: (key) => localStorage.getItem(key),
+        removeItem: (key) => localStorage.removeItem(key),
+        setItem: () => {
+          throw new DOMException('Quota', 'QuotaExceededError');
+        },
+      },
+    });
+    await expect(api.library.update(entry.id, { ...input, rating: 10 })).rejects.toMatchObject({
+      detail: { code: 'STORAGE_UNAVAILABLE' },
+    });
     expect((await normal.library.list())[0].rating).toBeNull();
   });
   it('rejects access after logout, but restores the same demo collection after reopening', async () => {

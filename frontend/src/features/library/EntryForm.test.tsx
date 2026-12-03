@@ -10,10 +10,25 @@ import { login } from '../auth/authSlice';
 import { EntryForm } from './EntryForm';
 
 async function renderForm(fail = false, delayMs = 0) {
-  const api = createMockApi({ storage: localStorage, delayMs, before: operation => { if (fail && operation === 'library.create') throw new Error('Offline'); } });
+  const api = createMockApi({
+    storage: localStorage,
+    delayMs,
+    before: (operation) => {
+      if (fail && operation === 'library.create') throw new Error('Offline');
+    },
+  });
   const store = createAppStore(api);
   await store.dispatch(login('Алексей'));
-  render(<Provider store={store}><MemoryRouter initialEntries={['/edit']}><Routes><Route path="/edit" element={<EntryForm game={games[0]} />} /><Route path="/library" element={<h1>Коллекция открыта</h1>} /></Routes></MemoryRouter></Provider>);
+  render(
+    <Provider store={store}>
+      <MemoryRouter initialEntries={['/edit']}>
+        <Routes>
+          <Route path="/edit" element={<EntryForm game={games[0]} />} />
+          <Route path="/library" element={<h1>Коллекция открыта</h1>} />
+        </Routes>
+      </MemoryRouter>
+    </Provider>,
+  );
   return { store, user: userEvent.setup() };
 }
 describe('entry form', () => {

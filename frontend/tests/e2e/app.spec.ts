@@ -10,7 +10,7 @@ async function openDemo(page: import('@playwright/test').Page) {
 
 test('catalog, CRUD, reload, cancellation and logout', async ({ page }) => {
   const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/#/games');
   await expect(page.locator('.game-grid article')).toHaveCount(12);
   await page.getByLabel('Время на прохождение').selectOption('300');
@@ -63,7 +63,9 @@ test('catalog, CRUD, reload, cancellation and logout', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('direct links, URL filters, pagination, unknown route and mobile layouts', async ({ page }) => {
+test('direct links, URL filters, pagination, unknown route and mobile layouts', async ({
+  page,
+}) => {
   await page.goto('/#/games?genre=puzzle&platform=switch&pageSize=1');
   await expect(page.locator('.game-grid article')).toHaveCount(1);
   await expect(page.getByText('Страница 1 из 2')).toBeVisible();
@@ -86,7 +88,10 @@ test('direct links, URL filters, pagination, unknown route and mobile layouts', 
   await expect(page.getByRole('button', { name: 'Демопрофиль', exact: true })).toBeFocused();
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `catalog overflow at ${width}`).toBe(true);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `catalog overflow at ${width}`,
+    ).toBe(true);
   }
   await page.screenshot({ path: 'test-results/catalog-desktop.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -96,7 +101,10 @@ test('direct links, URL filters, pagination, unknown route and mobile layouts', 
   await expect(page.getByLabel('Заметка для себя')).toBeVisible();
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `form overflow at ${width}`).toBe(true);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `form overflow at ${width}`,
+    ).toBe(true);
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: 'test-results/edit-mobile.png', fullPage: true });
@@ -110,7 +118,8 @@ test('failed storage write preserves form and does not report success', async ({
   await page.evaluate(() => {
     const original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
-      if (key === 'playshelf.library.v1') throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      if (key === 'playshelf.library.v1')
+        throw new DOMException('Quota exceeded', 'QuotaExceededError');
       return original.call(this, key, value);
     };
   });

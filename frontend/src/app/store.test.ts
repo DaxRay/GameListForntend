@@ -14,7 +14,12 @@ describe('Redux async state', () => {
   it('ignores a slow old search result', async () => {
     const api = createMockApi({ storage: localStorage, delayMs: 0 });
     let resolveOld!: (value: Page<Game>) => void;
-    api.games.list = query => query.q === 'old' ? new Promise(resolve => { resolveOld = resolve; }) : Promise.resolve({ items: [games[1]], total: 1, page: 1, pageSize: 12 });
+    api.games.list = (query) =>
+      query.q === 'old'
+        ? new Promise((resolve) => {
+            resolveOld = resolve;
+          })
+        : Promise.resolve({ items: [games[1]], total: 1, page: 1, pageSize: 12 });
     const store = createAppStore(api);
     const old = store.dispatch(fetchGames(parseCatalogQuery(new URLSearchParams('q=old'))));
     expect(store.getState().catalog.status).toBe('loading');
@@ -25,7 +30,13 @@ describe('Redux async state', () => {
   });
   it('preserves previous catalog on failure and clears error when retrying', async () => {
     let broken = false;
-    const api = createMockApi({ storage: localStorage, delayMs: 0, before: () => { if (broken) throw new Error('Offline'); } });
+    const api = createMockApi({
+      storage: localStorage,
+      delayMs: 0,
+      before: () => {
+        if (broken) throw new Error('Offline');
+      },
+    });
     const store = createAppStore(api);
     const query = parseCatalogQuery(new URLSearchParams());
     await store.dispatch(fetchGames(query));
@@ -39,7 +50,13 @@ describe('Redux async state', () => {
     expect(store.getState().catalog.status).toBe('succeeded');
   });
   it('does not remove entries when deletion fails; logout clears private Redux state', async () => {
-    const api = createMockApi({ storage: localStorage, delayMs: 0, before: op => { if (op === 'library.remove') throw new Error('Offline'); } });
+    const api = createMockApi({
+      storage: localStorage,
+      delayMs: 0,
+      before: (op) => {
+        if (op === 'library.remove') throw new Error('Offline');
+      },
+    });
     const store = createAppStore(api);
     await store.dispatch(login('Алексей'));
     await store.dispatch(saveEntry({ gameId: games[0].id, input }));
@@ -51,7 +68,18 @@ describe('Redux async state', () => {
     expect(store.getState().library.items).toEqual([]);
   });
   it('passes field errors through rejectWithValue', async () => {
-    const api = createMockApi({ storage: localStorage, delayMs: 0, before: op => { if (op === 'library.create') throw new ApiException({ code: 'VALIDATION_ERROR', message: 'Ошибка', fields: { rating: 'Неверная оценка' } }); } });
+    const api = createMockApi({
+      storage: localStorage,
+      delayMs: 0,
+      before: (op) => {
+        if (op === 'library.create')
+          throw new ApiException({
+            code: 'VALIDATION_ERROR',
+            message: 'Ошибка',
+            fields: { rating: 'Неверная оценка' },
+          });
+      },
+    });
     const store = createAppStore(api);
     await store.dispatch(login('Алексей'));
     const action = await store.dispatch(saveEntry({ gameId: games[0].id, input }));
@@ -65,7 +93,10 @@ describe('Redux async state', () => {
     await store.dispatch(saveEntry({ gameId: games[0].id, input }));
     const saved = store.getState().library.items;
     let finish!: (items: typeof saved) => void;
-    api.library.list = () => new Promise(resolve => { finish = resolve; });
+    api.library.list = () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      });
     const pending = store.dispatch(fetchLibrary());
     await store.dispatch(logout());
     finish(saved);

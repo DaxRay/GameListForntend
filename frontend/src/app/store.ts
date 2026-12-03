@@ -7,7 +7,7 @@ import type { Api } from '../services/api';
 export function createAppStore(api: Api) {
   return configureStore({
     reducer: { auth, catalog, library },
-    middleware: getDefaultMiddleware => getDefaultMiddleware({ thunk: { extraArgument: api } }),
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware({ thunk: { extraArgument: api } }),
   });
 }
 export type AppStore = ReturnType<typeof createAppStore>;
