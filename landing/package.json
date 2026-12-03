@@ -1,0 +1,16 @@
+{
+  "name": "playshelf-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Этап 2: статический лендинг PlayShelf без фреймворков и зависимостей",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check app.js && node --check scripts/build.mjs && node --check scripts/serve.mjs && node --check scripts/smoke.mjs",
+    "start": "node scripts/serve.mjs",
+    "test:smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

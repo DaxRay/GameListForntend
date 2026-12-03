@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlayShelf — схемы экранов</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c1017;--panel:#151c27;--line:#354154;--text:#edf1f7;--muted:#b6c2d4;--accent:#b8f576;--coral:#ffac92}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}a{color:inherit;text-underline-offset:5px}a:focus-visible{outline:3px solid var(--accent);outline-offset:6px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05;letter-spacing:-.04em;max-width:900px}h2{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.2}h3{font-size:1.15rem}p+p{margin-top:12px}.wrap{max-width:1240px;margin:auto;padding:36px 28px}.eyebrow{color:var(--accent);font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}.intro{padding-top:45px;padding-bottom:55px}.intro>p:last-of-type{color:var(--muted);max-width:770px;margin-top:25px;font-size:1.1rem}.outline{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:28px}.note{background:#1c2532;border-left:3px solid var(--accent);padding:14px 20px;margin-bottom:32px;color:var(--muted)}.section{margin-bottom:70px;scroll-margin-top:20px}.section-head{margin-bottom:22px;display:flex;gap:20px;align-items:baseline;justify-content:space-between}.route{color:var(--muted);font:14px/1.5 monospace}.screen{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#101620}.appbar{padding:20px 28px;border-bottom:1px solid var(--line);display:flex;gap:28px;align-items:center}.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.04em;margin-right:auto}.brand span{color:var(--accent)}.active{color:var(--accent)}.appbody{padding:28px}.muted{color:var(--muted)}.small{font-size:.9rem}.search{background:#1b2433;padding:14px 18px;border:1px solid var(--line);border-radius:8px;margin-bottom:24px;color:var(--muted)}.catalog{display:grid;grid-template-columns:200px 1fr;gap:28px}.filters{display:grid;align-content:start;gap:20px}.field{background:#1a2331;border:1px solid #4e5c70;border-radius:6px;padding:10px 12px;margin-top:6px}.label{color:var(--muted);font-size:.9rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.cover{height:145px;position:relative;overflow:hidden;display:grid;place-items:center}.orbit{background:#293464}.orbit:before{content:'';position:absolute;width:110px;height:110px;border-radius:50%;background:#ffa794;box-shadow:0 0 0 16px #ffa79422,0 0 0 40px #ffa79411}.orbit:after{content:'';width:200px;height:50px;border:2px solid #f3daca;border-radius:50%;transform:rotate(-28deg)}.garden{background:#183e38}.garden:before{content:'';width:90px;height:110px;background:#d2ec9d;transform:rotate(30deg);border-radius:50% 50% 10% 50%;box-shadow:60px 35px 0 #81b8a3}.city{background:#422d57}.city:before{content:'';width:40px;height:100px;background:#d99ef1;transform:skewY(-18deg);box-shadow:50px 30px 0 #9b86cc,-50px 40px 0 #f6b291}.card-info{padding:16px}.card-info p{color:var(--muted);font-size:.9rem;margin:7px 0 14px}.pill{display:inline-block;border-radius:4px;padding:3px 8px;background:#283e2f;color:#c7f3a6;font-size:.85rem}.bottomline{margin-top:23px;display:flex;justify-content:space-between;gap:12px;color:var(--muted)}.annotation{max-width:900px;margin-top:16px;color:var(--muted)}.cta{display:inline-block;padding:10px 18px;border-radius:7px;background:var(--accent);color:#15220b;font-weight:650}.secondary{background:#253142;color:#edf1f7;border:1px solid #5b6b82}.danger{background:#45262c;color:#ffbec6;border:1px solid #ae6670}.detail{display:grid;grid-template-columns:270px 1fr;gap:36px}.detail .cover{height:330px;border-radius:12px}.detail h3{font-size:2.4rem;letter-spacing:-.04em}.detail p{margin:15px 0 22px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:25px 0}.facts strong{display:block}.rows{display:grid;gap:12px;margin-top:24px}.row{display:grid;grid-template-columns:1fr 130px 120px 110px;align-items:center;gap:20px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:9px}.row p{color:var(--muted);font-size:.9rem}.form{max-width:620px;margin:0 auto;display:grid;gap:20px}.form h3{font-size:1.6rem}.form .field{min-height:48px}.form .textarea{min-height:100px}.error{color:#ffbcc3;font-size:.9rem;margin-top:6px}.invalid{border-color:#ed8e9c}.actions{display:flex;flex-wrap:wrap;gap:12px}.states{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.state{border-top:3px solid var(--line);padding-top:14px}.state strong{display:block;margin-bottom:10px}.state p{color:var(--muted)}footer{color:var(--muted);padding:28px 0;border-top:1px solid var(--line)}.skip{position:absolute;left:20px;top:-100px}.skip:focus{top:10px;background:var(--panel);padding:10px}
+    @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card:last-child{grid-column:1/-1}.states{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr 1fr}.detail{grid-template-columns:200px 1fr}}
+    @media(max-width:600px){.wrap{padding:24px 16px}.intro{padding-top:24px}.appbar{padding:16px;gap:12px;flex-wrap:wrap}.brand{width:100%}.appbody{padding:18px 14px}.catalog,.detail{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr;gap:12px}.cards{grid-template-columns:1fr}.card:last-child{grid-column:auto}.cover{height:180px}.detail .cover{height:200px}.detail h3{font-size:2rem}.row{gap:12px;padding:14px}.section-head{display:block}.route{display:block;margin-top:8px;overflow-wrap:anywhere}.states{grid-template-columns:1fr}.facts{gap:12px}.outline{gap:12px 18px}}
+    @media print{body{background:white;color:#111}.wrap{padding:10px}.intro,.outline,.note,footer{display:none}.section{break-after:page;margin-bottom:0}.screen{print-color-adjust:exact;-webkit-print-color-adjust:exact}.annotation{color:#333}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#screens">Перейти к схемам экранов</a>
+<main class="wrap">
+  <header class="intro">
+    <p class="eyebrow">PlayShelf / проектирование интерфейса</p>
+    <h1>Следующая игра.<br>На твоей полке.</h1>
+    <p>Каталог с фильтрами и личной коллекцией. Четыре основных экрана для обсуждения на первом этапе.</p>
+    <nav class="outline" aria-label="Схемы экранов"><a href="#catalog">Каталог</a><a href="#detail">Игра</a><a href="#library">Коллекция</a><a href="#editor">Форма</a><a href="#states">Состояния</a></nav>
+  </header>
+  <aside class="note">Схематичный макет, а не готовое приложение. Внутри рамок показаны будущие поля и кнопки: сейчас они не выполняют действий. Названия игр и длительности вымышлены. Навигация между схемами выше работает.</aside>
+  <div id="screens">
+    <section class="section" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head"><h2 id="catalog-title">Каталог</h2><span class="route">/games</span></div>
+      <div class="screen">
+        <div class="appbar"><div class="brand">Play<span>Shelf</span></div><span class="active">Каталог</span><span>Моя коллекция</span><span>Войти</span></div>
+        <div class="appbody"><div class="search">Поиск по названию игры</div>
+          <div class="catalog"><aside class="filters" aria-label="Схема фильтров">
+            <div><div class="label">Платформа</div><div class="field">PC</div></div>
+            <div><div class="label">Жанр</div><div class="field">Все жанры</div></div>
+            <div><div class="label">Длительность</div><div class="field">До 10 часов</div></div>
+            <div class="muted small">Сбросить фильтры</div>
+          </aside><div><div class="cards">
+            <article class="card"><div class="cover orbit" aria-hidden="true"></div><div class="card-info"><h3>Orbit Letters</h3><p>Приключение / 8 часов</p><span class="pill">PC</span></div></article>
+            <article class="card"><div class="cover garden" aria-hidden="true"></div><div class="card-info"><h3>Moss Garden</h3><p>Головоломка / 4 часа</p><span class="pill">PC</span></div></article>
+            <article class="card"><div class="cover city" aria-hidden="true"></div><div class="card-info"><h3>Neon District</h3><p>Экшен / 6 часов</p><span class="pill">PC</span></div></article>
+          </div><div class="bottomline"><span>3 игры</span><span>По названию</span></div></div></div>
+        </div>
+      </div>
+      <p class="annotation">Выбор карточки открывает подробности. Фильтры сохраняются в URL. На телефоне они располагаются над результатами, карточки идут в одну колонку.</p>
+    </section>
+    <section class="section" id="detail" aria-labelledby="detail-title">
+      <div class="section-head"><h2 id="detail-title">Подробности игры</h2><span class="route">/games/:gameId</span></div>
+      <div class="screen"><div class="appbar"><div class="brand">Play<span>Shelf</span></div><span>Каталог</span><span>Моя коллекция</span></div>
+        <div class="appbody detail"><div class="cover orbit" aria-hidden="true"></div><div>
+          <p class="eyebrow">Приключение</p><h3>Orbit Letters</h3><p class="muted">Небольшое путешествие между орбитальными станциями. Собирайте письма и восстанавливайте историю потерянной экспедиции.</p>
+          <div class="facts"><div><span class="label">Примерное время</span><strong>8 часов</strong></div><div><span class="label">Платформы</span><strong>PC, Switch</strong></div></div>
+          <span class="cta">В коллекцию</span><p class="small muted">Если вы ещё не вошли, появится диалог входа.</p>
+        </div></div>
+      </div><p class="annotation">Если игра уже сохранена, действие меняется на «Изменить запись». Несуществующий gameId показывает отдельное состояние «Игра не найдена».</p>
+    </section>
+    <section class="section" id="library" aria-labelledby="library-title">
+      <div class="section-head"><h2 id="library-title">Моя коллекция</h2><span class="route">/library</span></div>
+      <div class="screen"><div class="appbar"><div class="brand">Play<span>Shelf</span></div><span>Каталог</span><span class="active">Моя коллекция</span><span>Выйти</span></div>
+        <div class="appbody"><h3>Во что сыграем дальше?</h3><p class="muted">Ваши статусы, оценки и заметки</p><div class="rows">
+          <div class="row"><div><strong>Orbit Letters</strong><p>PC / На выходные</p></div><span class="pill">Хочу сыграть</span><span>Изменить</span><span style="color:var(--coral)">Удалить</span></div>
+          <div class="row"><div><strong>Moss Garden</strong><p>PC / Оценка 8 из 10</p></div><span class="pill">Пройдено</span><span>Изменить</span><span style="color:var(--coral)">Удалить</span></div>
+        </div></div>
+      </div><p class="annotation">Удаление требует подтверждения с названием игры. Оно удаляет только личную запись. После удаления последней записи появляется приглашение выбрать игру в каталоге.</p>
+    </section>
+    <section class="section" id="editor" aria-labelledby="editor-title">
+      <div class="section-head"><h2 id="editor-title">Форма записи</h2><span class="route">/library/:gameId/edit</span></div>
+      <div class="screen"><div class="appbar"><div class="brand">Play<span>Shelf</span></div><span>Моя коллекция</span></div><div class="appbody"><div class="form">
+        <h3>Orbit Letters</h3><p class="muted">Изменить запись в коллекции</p>
+        <div><div class="label">Статус</div><div class="field">Пройдено</div></div>
+        <div><div class="label">Платформа</div><div class="field">PC</div></div>
+        <div><div class="label">Оценка (необязательно)</div><div class="field invalid">11</div><p class="error">Укажите целое число от 1 до 10</p></div>
+        <div><div class="label">Заметка</div><div class="field textarea">Понравилась история. Вернусь к дополнительным заданиям.</div></div>
+        <div class="actions"><span class="cta">Сохранить</span><span class="cta secondary">Отмена</span></div>
+      </div></div></div><p class="annotation">Показан пример ошибки валидации. На рабочем экране поля будут настоящими элементами формы с label. Во время запроса кнопка блокируется, при ошибке введённые данные сохраняются.</p>
+    </section>
+    <section class="section" id="states" aria-labelledby="states-title"><div class="section-head"><h2 id="states-title">Состояния, которые нельзя пропустить</h2></div><div class="states">
+      <div class="state"><strong>Загрузка</strong><p>«Загружаем игры…» и скелетон. Это ещё не пустой результат.</p></div>
+      <div class="state"><strong>Нет данных</strong><p>«Игры не найдены». Действие «Сбросить фильтры».</p></div>
+      <div class="state"><strong>Ошибка</strong><p>«Не удалось загрузить». Действие «Повторить».</p></div>
+      <div class="state"><strong>Успех</strong><p>«Запись сохранена». Изменения видны в коллекции.</p></div>
+    </div></section>
+  </div>
+  <footer>Этап 1. Схемы для защиты идеи. Рабочий frontend появится на этапе 3.</footer>
+</main>
+</body>
+</html>

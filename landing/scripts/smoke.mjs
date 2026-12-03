@@ -1,0 +1,87 @@
+import { chromium } from 'playwright';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+const output = fileURLToPath(new URL('../test-results/', import.meta.url));
+await mkdir(output, { recursive: true });
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome', headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+const results = [];
+try {
+  const response = await page.goto('http://127.0.0.1:8767/');
+  assert.equal(response.status(), 200);
+  assert.equal(await page.locator('h1').count(), 1);
+  assert.equal(await page.locator('[data-game]:visible').count(), 3);
+  await page.getByLabel('До 5 часов', {exact:true}).check();
+  assert.equal(await page.locator('[data-game]:visible').count(), 1);
+  assert.equal(await page.locator('[data-game]:visible').getAttribute('data-game'), 'garden');
+  assert.equal(await page.locator('#result-count').innerText(), '1 игра');
+  await page.getByLabel('До 10 часов', {exact:true}).check();
+  assert.equal(await page.locator('[data-game]:visible').count(), 2);
+  await page.getByLabel('Все игры', {exact:true}).check();
+  results.push('filters: all=3, <=5=1, <=10=2; live count and reset');
+  const opener = page.locator('[data-open-game="orbit"]');
+  await opener.click();
+  assert.equal(await page.locator('#game-dialog').evaluate(el => el.open), true);
+  assert.equal(await page.locator('#dialog-title').innerText(), 'Orbit Letters');
+  assert.equal(await page.locator('#dialog-duration').innerText(), '8 ч');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('#game-dialog').open);
+  await page.waitForFunction(() => !document.body.classList.contains('dialog-open'));
+  assert.equal(await opener.evaluate(el => el === document.activeElement), true);
+  assert.equal(await page.locator('body').evaluate(el => el.classList.contains('dialog-open')), false);
+  await page.locator('[data-open-game="neon"]').click();
+  assert.equal(await page.locator('#dialog-title').innerText(), 'Neon District');
+  await page.getByRole('button', { name:'Вернуться к выбору' }).click();
+  results.push('dialog: correct data, Escape, close button, focus return');
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({width,height:1000});
+    await page.goto('http://127.0.0.1:8767/');
+    const overflow = await page.evaluate(() => ({width:innerWidth,scroll:document.documentElement.scrollWidth}));
+    if (overflow.scroll > overflow.width) {
+      console.log(await page.locator('body *').evaluateAll(elements => elements.filter(el => el.getBoundingClientRect().right > innerWidth + 1).map(el => ({tag:el.tagName,cls:el.className,right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width})).slice(0,30)));
+      await page.screenshot({path:`${output}/overflow-${width}.png`,fullPage:true});
+    }
+    assert.ok(overflow.scroll <= overflow.width, `horizontal overflow at ${width}: ${JSON.stringify(overflow)}`);
+    const broken = await page.locator('img').evaluateAll(images=>images.filter(i=>i.complete && i.naturalWidth===0).map(i=>i.src));
+    assert.deepEqual(broken,[]);
+    await page.screenshot({path:`${output}/page-${width}.png`,fullPage:true});
+    results.push(`viewport ${width}: no horizontal overflow or broken loaded images`);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('http://127.0.0.1:8767/');
+  const menu = page.getByRole('button', {name:'Меню'});
+  assert.equal(await page.locator('#main-nav').isVisible(), false);
+  await menu.click();
+  assert.equal(await page.locator('#main-nav').isVisible(), true);
+  await page.keyboard.press('Escape');
+  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  await menu.click();
+  await page.locator('#main-nav').getByRole('link',{name:'Смотреть демо'}).click();
+  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  await page.getByRole('button',{name:'Об игре Moss Garden'}).click();
+  await page.screenshot({path:`${output}/dialog-mobile.png`});
+  await page.keyboard.press('Escape');
+  results.push('mobile menu: toggle, Escape, anchor navigation; mobile dialog');
+  await page.locator('summary').filter({hasText:'Что можно попробовать'}).click();
+  assert.equal(await page.locator('details[open]').count(),1);
+  results.push('FAQ disclosure');
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('http://127.0.0.1:8767/');
+  await page.screenshot({path:`${output}/hero-desktop.png`});
+  await page.locator('#demo').screenshot({path:`${output}/demo-desktop.png`});
+  const noJS = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  const plain = await noJS.newPage();
+  await plain.goto('http://127.0.0.1:8767/');
+  assert.equal(await plain.locator('#main-nav').isVisible(),true);
+  assert.equal(await plain.locator('[data-game]:visible').count(),3);
+  assert.equal(await plain.locator('[data-open-game]:visible').count(),0);
+  results.push('no JS: navigation and examples available, inactive controls hidden');
+  await noJS.close();
+  assert.deepEqual(errors,[]);
+  await writeFile(`${output}/results.json`, JSON.stringify({passed:true,checks:results,consoleErrors:errors},null,2));
+  console.log(JSON.stringify({passed:true,checks:results,output},null,2));
+} finally { await browser.close(); }

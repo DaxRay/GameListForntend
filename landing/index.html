@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PlayShelf — каталог видеоигр с личной коллекцией. Выбирайте игру по платформе и времени, отмечайте прохождение и сохраняйте впечатления. Посмотрите демонстрацию интерфейса.">
+    <meta name="theme-color" content="#101310">
+    <meta property="og:title" content="PlayShelf — твоя следующая игра">
+    <meta property="og:description" content="Меньше времени на выбор. Больше — на игру. Познакомьтесь с PlayShelf и попробуйте демонстрацию каталога.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="https://playshelf-alexey-stage-two.noemimiller837811.chatgpt.site">
+    <link rel="canonical" href="https://playshelf-alexey-stage-two.noemimiller837811.chatgpt.site">
+    <title>PlayShelf — твоя следующая игра</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#" aria-label="PlayShelf, в начало страницы"><img src="assets/favicon.svg" alt="" width="30" height="30">PlayShelf</a>
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden><span>Меню</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+          <a href="#possibilities">Возможности</a>
+          <a href="#how-it-works">Как это работает</a>
+          <a href="#questions">Вопросы</a>
+          <a class="button button-small" href="#demo">Смотреть демо</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Для игр, до которых дойдут руки</p>
+          <h1 id="hero-title">Твоя следующая<br>игра <span>уже ждёт.</span></h1>
+          <p class="hero-description">Собери всё, во что хочется сыграть, на одной полке. Выбирай по настроению и времени, отмечай пройденное и сохраняй впечатления.</p>
+          <div class="hero-actions"><a class="button" href="#demo">Попробовать демо</a><a class="text-link" href="#how-it-works">Как устроен PlayShelf</a></div>
+          <p class="hero-note">От короткого приключения до большой истории.</p>
+        </div>
+        <div class="hero-art" aria-label="Концепция коллекции с обложками трёх вымышленных игр" role="img">
+          <div class="art-orbit" aria-hidden="true"></div>
+          <div class="poster poster-garden" aria-hidden="true"><img src="assets/garden.svg" alt="" width="720" height="960"><div class="poster-caption"><span>Маленькое путешествие</span><strong>MOSS<br>GARDEN</strong></div></div>
+          <div class="poster poster-neon" aria-hidden="true"><img src="assets/neon.svg" alt="" width="720" height="960"><div class="poster-caption"><span>Город после заката</span><strong>NEON<br>DISTRICT</strong></div></div>
+          <div class="poster poster-orbit" aria-hidden="true"><img src="assets/orbit.svg" alt="" width="720" height="960" fetchpriority="high"><div class="poster-caption"><span>История среди звёзд</span><strong>ORBIT<br>LETTERS</strong><small>PC / Switch · 8 часов</small></div></div>
+          <div class="shelf-tag" aria-hidden="true"><span class="tag-icon">✓</span><div><strong>На твоей полке</strong><span>Следующее приключение найдено</span></div></div>
+        </div>
+      </section>
+
+      <div class="platform-strip"><div class="container platform-inner"><p>Твоя коллекция — на разных платформах</p><ul aria-label="Платформы в концепции каталога"><li>PC</li><li>PlayStation</li><li>Xbox</li><li>Nintendo Switch</li></ul></div></div>
+
+      <section class="section container possibilities" id="possibilities" aria-labelledby="possibilities-title">
+        <div class="section-heading"><div><p class="eyebrow">Меньше выбора. Больше игры.</p><h2 id="possibilities-title">У списка «на потом»<br>появится продолжение.</h2></div><p>Покупка новой игры — не единственный способ найти следующее приключение. Иногда достаточно вспомнить, что уже ждёт в твоём списке.</p></div>
+        <div class="benefit-grid">
+          <article class="benefit"><svg class="feature-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7M14 10v8M10 14h8"/></svg><h3>Найди под своё время</h3><p>Один свободный вечер или целые выходные? Сравнивай игры по длительности, жанру и платформе.</p></article>
+          <article class="benefit"><svg class="feature-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h18v24l-9-6-9 6zM12 11h8"/></svg><h3>Сохрани на своей полке</h3><p>«Хочу сыграть», «Играю», «Пройдено» — личный статус поможет не потеряться в коллекции.</p></article>
+          <article class="benefit"><svg class="feature-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 18v9H5V7h12M12 20l2-7L25 2l5 5-11 11z"/></svg><h3>Оставь впечатление</h3><p>Оценка и короткая заметка напомнят, чем зацепила история и почему хочется к ней вернуться.</p></article>
+        </div>
+      </section>
+
+      <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow">Познакомься с интерфейсом</p><h2 id="demo-title">С чего начнём?</h2></div><p>Выбери, сколько времени готов уделить новой истории, и открой игру, которая приглянулась.</p></div>
+          <div class="demo-toolbar">
+            <fieldset class="time-filter"><legend>Время на прохождение</legend><div class="filter-options">
+              <label><input type="radio" name="duration" value="all" checked><span>Все игры</span></label>
+              <label><input type="radio" name="duration" value="5"><span>До 5 часов</span></label>
+              <label><input type="radio" name="duration" value="10"><span>До 10 часов</span></label>
+            </div></fieldset>
+            <p class="result-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">3 игры</p>
+          </div>
+          <noscript><p class="demo-notice">JavaScript выключен. Все примеры доступны ниже; для фильтра и подробностей включите JavaScript.</p></noscript>
+          <div class="games-grid" id="game-list">
+            <article class="game-card" data-game="orbit" data-hours="8" data-title="Orbit Letters" data-genre="Приключение" data-platforms="PC, Nintendo Switch" data-description="Письма с далёких орбитальных станций складываются в историю потерянной экспедиции. Исследуй тихие миры и найди тех, кто всё ещё ждёт ответа.">
+              <div class="game-cover"><img src="assets/orbit.svg" alt="Коралловая планета с кольцами над скалистым ландшафтом" width="720" height="960" loading="lazy"><span class="duration">8 часов</span></div>
+              <div class="game-info"><div class="game-meta"><span>Приключение</span><span>PC / Switch</span></div><h3>Orbit Letters</h3><p>Маленькие письма. Большая вселенная.</p><button class="game-open" type="button" data-open-game="orbit" hidden>Об игре<span class="visually-hidden"> Orbit Letters</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div>
+            </article>
+            <article class="game-card" data-game="garden" data-hours="4" data-title="Moss Garden" data-genre="Головоломка" data-platforms="PC, Nintendo Switch" data-description="Заброшенный сад просыпается от твоих шагов. Разгадывай загадки старых ворот, возвращай свет лесным тропам и двигайся в собственном темпе.">
+              <div class="game-cover"><img src="assets/garden.svg" alt="Лесная тропа ведёт к каменным воротам в зелёном саду" width="720" height="960" loading="lazy"><span class="duration">4 часа</span></div>
+              <div class="game-info"><div class="game-meta"><span>Головоломка</span><span>PC / Switch</span></div><h3>Moss Garden</h3><p>Тихое место для любопытных.</p><button class="game-open" type="button" data-open-game="garden" hidden>Об игре<span class="visually-hidden"> Moss Garden</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div>
+            </article>
+            <article class="game-card" data-game="neon" data-hours="12" data-title="Neon District" data-genre="Экшен" data-platforms="PC, PlayStation, Xbox" data-description="Ночной город хранит больше историй, чем видно с крыш. Найди свой маршрут среди неоновых улиц, разгадай тайну района и реши, кому можно доверять.">
+              <div class="game-cover"><img src="assets/neon.svg" alt="Ночная улица среди высотных зданий с неоновой подсветкой" width="720" height="960" loading="lazy"><span class="duration">12 часов</span></div>
+              <div class="game-info"><div class="game-meta"><span>Экшен</span><span>PC / PS / Xbox</span></div><h3>Neon District</h3><p>У каждого города есть вторая жизнь.</p><button class="game-open" type="button" data-open-game="neon" hidden>Об игре<span class="visually-hidden"> Neon District</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div>
+            </article>
+          </div>
+          <p class="demo-notice">Это демонстрация: игры, описания и время вымышлены. Фильтр и подробности работают; сохранение личной коллекции появится в приложении.</p>
+        </div>
+      </section>
+
+      <section class="section container workflow" id="how-it-works" aria-labelledby="workflow-title">
+        <div class="workflow-copy"><p class="eyebrow">Одна полка. Твои правила.</p><h2 id="workflow-title">От «когда-нибудь»<br>до финальных титров.</h2><p class="section-description">Вот как будет устроен путь игры в твоей коллекции.</p><ol class="steps"><li><h3>Выбери историю</h3><p>Найди игру в каталоге и посмотри, подходит ли она тебе по времени и платформе.</p></li><li><h3>Добавь в коллекцию</h3><p>После входа сохрани игру и выбери статус. Свой список будет доступен из аккаунта.</p></li><li><h3>Отметь пройденное</h3><p>Поставь оценку и оставь заметку. Или убери игру, если планы изменились.</p></li></ol></div>
+        <figure class="collection-preview"><div class="collection-top"><span class="preview-symbol" aria-hidden="true">P</span><span>Моя коллекция</span><span class="preview-label">Макет</span></div><div class="collection-content"><p class="collection-greeting">Приятно вернуться.</p><p class="muted">У каждой истории своё место.</p><div class="collection-row"><img src="assets/orbit.svg" alt="" width="60" height="80" loading="lazy"><div><strong>Orbit Letters</strong><span>PC · На выходные</span></div><span class="status status-planned">Хочу сыграть</span></div><div class="collection-row"><img src="assets/garden.svg" alt="" width="60" height="80" loading="lazy"><div><strong>Moss Garden</strong><span>PC · Оценка 8 из 10</span></div><span class="status status-complete">Пройдено</span></div><div class="collection-note"><span aria-hidden="true">“</span><p>Идеальная история для спокойного вечера.<br>Хочется вернуться ради атмосферы.</p></div></div><figcaption>Концепция личной коллекции. Это пример интерфейса будущего приложения.</figcaption></figure>
+      </section>
+
+      <section class="section container faq-section" id="questions" aria-labelledby="faq-title"><div><p class="eyebrow">Перед первым запуском</p><h2 id="faq-title">Осталось <br>пару вопросов?</h2></div><div class="faq-list">
+        <details><summary>Это магазин игр?</summary><p>Нет, PlayShelf задуман как каталог и личный список прохождения. Покупать или скачивать игры здесь нельзя.</p></details>
+        <details><summary>Что можно попробовать прямо сейчас?</summary><p>На этой странице работает демонстрационный фильтр по длительности и открываются подробности трёх вымышленных игр. Вход, оценки и сохранение коллекции будут реализованы в следующей версии приложения.</p></details>
+        <details><summary>Нужен аккаунт?</summary><p>Для просмотра лендинга и демонстрации — нет. В готовом приложении аккаунт будет нужен для собственной коллекции: её записи будут доступны только владельцу.</p></details>
+        <details><summary>Будет ли работать на телефоне?</summary><p>Лендинг адаптируется к узкому экрану. Для будущего приложения также предусмотрен мобильный интерфейс: фильтры над списком и удобная форма записи.</p></details>
+        <details><summary>Откуда берётся время прохождения?</summary><p>Сейчас это условные значения для демонстрации. В будущем каталоге длительность будет ориентировочной: темп игры у каждого свой, а отсутствие данных будет обозначаться отдельно.</p></details>
+      </div></section>
+
+      <section class="final-cta container" aria-labelledby="cta-title"><div><p class="eyebrow">Твоё время. Твоя история.</p><h2 id="cta-title">Начни с одной игры.</h2><p>Посмотри, как может выглядеть твоя следующая полка.</p></div><a class="button" href="#demo">Выбрать в демо</a></section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#" aria-label="PlayShelf, в начало страницы"><img src="assets/favicon.svg" alt="" width="28" height="28">PlayShelf</a><p>Учебный проект. Этап 2: презентационный лендинг.</p><a href="#questions">О проекте</a></div></footer>
+
+    <dialog id="game-dialog" class="game-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <div class="dialog-layout"><img class="dialog-cover" id="dialog-cover" src="assets/orbit.svg" alt="" width="720" height="960"><div class="dialog-content"><button class="dialog-close" type="button" aria-label="Закрыть подробности игры" autofocus><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><p class="eyebrow" id="dialog-genre">Приключение</p><h2 id="dialog-title">Orbit Letters</h2><p id="dialog-description"></p><dl class="dialog-facts"><div><dt>Примерное время</dt><dd id="dialog-duration"></dd></div><div><dt>Платформы</dt><dd id="dialog-platforms"></dd></div></dl><p class="dialog-note">Демонстрационная игра. Добавление в личную коллекцию появится в приложении.</p><button class="button button-secondary dialog-return" type="button">Вернуться к выбору</button></div></div>
+    </dialog>
+  </body>
+</html>
